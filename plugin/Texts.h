@@ -10,7 +10,7 @@ static const swtd::TipText kTips[] = {
     { "LOW ONLY", u8"Only what is below this pumps, the rest stays. OFF: everything pumps." },
     { "TRIGGER", u8"SONG: in time with the song. MIDI: every note starts the curve." },
     { "MIX", u8"Dry to wet." },
-    { "DISPLAY", u8"The curve. Drag its points up and down." },
+    { "DISPLAY", u8"The curve: sixteen points on a smooth line. Drag them up and down." },
     { "PRESET", u8"Click: the list, save and folder. The arrows: the one before, the next." },
     { "PRO", u8"Every control. The same sound, only more knobs." },
 };
