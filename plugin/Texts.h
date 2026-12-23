@@ -22,6 +22,7 @@ static const swtd::ManLine kManual[] = {
     { 'R', u8"STEP 3", u8"Drag the points on the display until it breathes with your kick." },
     { 'H', u8"Good to know", u8"" },
     { 'P', u8"For a kick that is not on every beat: set TRIGGER to MIDI (PRO) and send the notes of the kick to it.", u8"" },
+    { 'P', u8"With the song stopped you can still play through it live: it begins with your first sound and rests after a bar of silence.", u8"" },
     { 'H', u8"Good to know", u8"" },
     { 'P', u8"Right-click a knob for MIDI Learn. Double-click: back to the default. Cmd/Ctrl-click: type a value. Shift while turning: fine.", u8"" },
     { 0, nullptr, nullptr },
