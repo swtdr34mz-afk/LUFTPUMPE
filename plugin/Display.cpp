@@ -2,6 +2,7 @@
  * Copyright (C) 2026 swtdr34mz (LUFTPUMPE) */
 /* The curve that shapes the volume, four times in a row as it runs; its points can be dragged. Behind it the sound that is left. */
 #include "FxCanvas.h"
+#include "FxProcessor.h"
 using juce::Colour;
 float pumpCurve(const float *y, float t);        /* the same line the sound follows (Plugin.cpp), sixteen points */
 static constexpr int N = 16;
@@ -20,8 +21,14 @@ struct Pic : FxDisplay {
     static constexpr float X0 = 8, Y0 = 20, Y1 = 82;
     void mouse(const juce::MouseEvent &e, float x, float y, int what) override
     {
-        if (e.mods.isPopupMenu()) return;
         const float w = (A - 2 * X0) / (midi ? 1.0f : 4.0f);
+        if (e.mods.isPopupMenu()) {   /* the point's menu: MIDI learn and the host's, as on a knob */
+            const int k = (int)(std::fmod(juce::jmax(0.0f, x - X0), w) / w * N + 0.5f) % N;
+            if (auto *c = e.eventComponent; what == 0 && c != nullptr)
+                if (auto *ed = c->findParentComponentOfClass<juce::AudioProcessorEditor>())
+                    if (auto *proc = dynamic_cast<FxProcessor *>(ed->getAudioProcessor())) swtd::MidiLearn::showMenuFor(*c, proc->param(8 + k));
+            return;
+        }
         if (what == 0) { const float t = std::fmod(juce::jmax(0.0f, x - X0), w) / w; drag = (int)(t * N + 0.5f) % N; edit(8 + drag, val(y), 0); edit(8 + drag, val(y), 1); }
         else if (drag >= 0) { edit(8 + drag, val(y), what); if (what == 2) drag = -1; }
     }

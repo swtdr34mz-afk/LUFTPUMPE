@@ -1,6 +1,7 @@
 # Changes
 
 ## Unreleased
+- Right click a point of the curve: MIDI learn and the menu of your DAW, as on the knobs. <!-- no-announce -->
 
 ## 1.3
 - The effect tells your DAW how long it rings on, so nothing is cut off when the track goes quiet <!-- no-announce -->
