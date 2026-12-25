@@ -1,6 +1,8 @@
 # Changes
 
 ## Unreleased
+
+## 1.4
 - Right click a point of the curve: MIDI learn and the menu of your DAW, as on the knobs. <!-- no-announce -->
 
 ## 1.3
